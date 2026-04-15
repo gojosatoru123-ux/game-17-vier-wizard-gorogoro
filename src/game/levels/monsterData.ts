@@ -1,0 +1,102 @@
+
+export const MONSTER_SPRITES: Record<string, string> = {
+  A0: '{({){*{7{8{9{:{G{H{I{J{W{X{Y{Z{e{f{g{h{i{j{u!"#$%./2367>?BCFGHRSbcrs~-~.~/~0~1~2~=~>~?~@~A~B~I~J~K~L~Q~R~Y~Z~[~\\~a~b',
+  A1: '{3{4{8{9{B{C{D{E{H{I{J{K{S{T{U{V{X{Y{[{\\{d{e{f{h{i{l{u!$%&\'1267BCQRSTUabcflpqrst~"~\'~*~+~,~.~8~9~:~;~I~J',
+  A2: "{&{'{({){*{5{6{7{8{:{;{F{G{H{K{O{V{W{X{Y{Z{[{_{`{h{i{j{k{n{o{p!\"#$%)*+./013567:;=ABCDEHIJKMSZ[]^abcdejmnqsu~%~-~.~/~;~<~@~A~I~J~K~Q~R~Y~Z~[~a~b~i~q~r~s~t",
+  A3: '{4{5{6{7{8{G{H{I{U{V{W{X{Y{g{h"123@BCDGORUV_bors~,~/~<~?~L~P~[~`~k~l~p~q',
+  A4: '{D{L{S{T{V{W{X{Y{Z{\\{]{c{d{e{f{g{h{i{j{k{l{m{t{u#&\'0123456@ABCDEFQRSTUabcderst',
+  A5: '{\'{*{4{7{8{9{:{={D{E{H{I{L{M{U{V{[{\\{e{f{g{h{i{j{k{l{s!"#$%&).13469?@CDGHSTbcderu~,~-~0~1~<~A~K~L~Q~R~[~\\~a~b',
+  W1: '{8{;{H{I{J{K{Y{Z{g{k"#$%&123456@CEPRSTVW`bdru~,~0~<~?~L~M~O~P~Q~\\~]~_~`~a',
+  E4: '{&{\'{({){*{5{6{7{8{9{:{;{E{H{K{U{X{[{e{f{j{k{u!%&./012345678=ABCDEIMRSTY]^bcdhimnrst~#~$~,~-~.~/~0~;~<~@~A~J~K~Q~R~Z~[~a~b~h~i~j~k~q~r~s~t',
+  F4: '{6{:{E{F{I{J{K{V{W{X{Y{Z{[{b{c{d{g{h{i{k{s{t{u#$%&/012345@ABCDEFGOQRSTUX_cdimostu~"~$~)~-~.~/~0~3~>~?~M~N~]'}
+
+// Map other types to these base sprites
+for (let i = 0; i < 7; i++) {
+  ['W', 'E', 'F'].forEach(type => {
+    if (!MONSTER_SPRITES[`${type}${i}`]) {
+      MONSTER_SPRITES[`${type}${i}`] = MONSTER_SPRITES[`A${i}`] || MONSTER_SPRITES.A0;
+    }
+  });
+}
+
+export const MONSTER_ANIMATIONS: Record<string, any> = {
+  B0: { i: { kf: MONSTER_SPRITES.A0, f: [0, 0, 0, 12, 0, 12] } },
+  B2: { i: { kf: MONSTER_SPRITES.A2, f: [0, 6, 7, 8, 8, 7, 6, 0] } },
+  B3: { i: { kf: MONSTER_SPRITES.A3, f: [0, 14, 0, 0, 0, 14] } },
+  B4: { i: { kf: MONSTER_SPRITES.A4, f: [9, 0, 10, 11, 0, 0, 11, 10, 9, 0] } },
+  B5: { i: { kf: MONSTER_SPRITES.A5, f: [19, 0, 0, 20, 21, 22, 23, 0, 0, 0, 24, 25, 26, 27, 0, 0, 0] } }
+};
+
+for (let i = 0; i < 7; i++) {
+  ['A', 'W', 'E', 'F'].forEach(type => {
+    MONSTER_ANIMATIONS[`${type}${i}`] = MONSTER_ANIMATIONS[`B${i}`] || { i: { kf: MONSTER_SPRITES[`${type}${i}`], f: [0] } };
+  });
+}
+
+export const MONSTER_MOVES: Record<string, string> = {
+  a: 'ljlw90taw90',
+  b: 'lf80sw30asw30t',
+  c: 'lg60asw5aw5r20s',
+  d: 'ljdsw60ajdw30at',
+  e: 'ltja30w20',
+  f: 'ltg30a30w20',
+  m: 'w20hk20f9w9m20tas',
+  n: 'ljw20tg60stf30asw20',
+  o: 'lja10lf30jla10t',
+  p: 'w15hk30af15am30tw15am30af15k30at',
+  q: 'w15thk30af15am30tw15am30f15k30a',
+  r: 'ljda3jsw40hk20a5tf30sxa3'
+};
+
+export const MONSTER_ATTRIBUTES: Record<string, string> = {
+  minion: '2060F0',
+  elemental: '3102E2',
+  monster: '3153C1',
+  wizard: '415291',
+  advanced: '304361',
+  boss1: '310490',
+  boss2: '420490',
+  boss3: '430590',
+  boss4: '330730',
+  boss5: '420551',
+  boss6: '750621',
+  boss7: '820811',
+};
+
+export const MONSTER_BOOK: Record<string, string> = {
+  a0: '00' + MONSTER_ATTRIBUTES.minion,
+  a1: '01' + MONSTER_ATTRIBUTES.minion,
+  a2: '02' + MONSTER_ATTRIBUTES.minion,
+  a3: '03' + MONSTER_ATTRIBUTES.minion,
+  b0: '10' + MONSTER_ATTRIBUTES.elemental,
+  b1: '11' + MONSTER_ATTRIBUTES.elemental,
+  b2: '12' + MONSTER_ATTRIBUTES.elemental,
+  b3: '13' + MONSTER_ATTRIBUTES.elemental,
+  c0: '20' + MONSTER_ATTRIBUTES.monster,
+  c1: '21' + MONSTER_ATTRIBUTES.monster,
+  c2: '22' + MONSTER_ATTRIBUTES.monster,
+  c3: '23' + MONSTER_ATTRIBUTES.monster,
+  d0: '30' + MONSTER_ATTRIBUTES.wizard,
+  d1: '31' + MONSTER_ATTRIBUTES.wizard,
+  d2: '32' + MONSTER_ATTRIBUTES.wizard,
+  d3: '33' + MONSTER_ATTRIBUTES.wizard,
+  e0: '10' + MONSTER_ATTRIBUTES.advanced,
+  e1: '11' + MONSTER_ATTRIBUTES.advanced,
+  e2: '12' + MONSTER_ATTRIBUTES.advanced,
+  e3: '13' + MONSTER_ATTRIBUTES.advanced,
+  f0: '20' + MONSTER_ATTRIBUTES.advanced,
+  f1: '21' + MONSTER_ATTRIBUTES.advanced,
+  f2: '22' + MONSTER_ATTRIBUTES.advanced,
+  f3: '23' + MONSTER_ATTRIBUTES.advanced,
+  x1: '23' + MONSTER_ATTRIBUTES.boss1,
+  x2: '10' + MONSTER_ATTRIBUTES.boss2,
+  x3: '40' + MONSTER_ATTRIBUTES.boss3,
+  x4: '42' + MONSTER_ATTRIBUTES.boss4,
+  x5: '41' + MONSTER_ATTRIBUTES.boss5,
+  x6: '43' + MONSTER_ATTRIBUTES.boss5,
+  x7: '50' + MONSTER_ATTRIBUTES.boss6,
+  z1: '60' + MONSTER_ATTRIBUTES.boss7,
+  z2: '61' + MONSTER_ATTRIBUTES.boss7,
+  z3: '62' + MONSTER_ATTRIBUTES.boss7,
+  z4: '63' + MONSTER_ATTRIBUTES.boss7,
+};
